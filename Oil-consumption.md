@@ -31,7 +31,11 @@ data
 # Visulize the data in Grafana
 
 * If the real amount of used fuel could be measured, it would be easy to get a long therm statistic
-* In the databse is only 
+* Problem is a refill of the oil tank. In the month of refill, the difference between 
+* example:
+> * January 1000l
+> * Februaray 900l 
+delta = 100l
 
 ```
 import "date"
@@ -49,9 +53,14 @@ from(bucket: "home_assistant_downsampled")
   |> filter(fn: (r) => r["domain"] == "sensor")
   |> filter(fn: (r) => r["entity_id"] == "oil_consumption")
   |> filter(fn: (r) => r["_field"] == "value")
+  // aggregate data based on one month
   |> aggregateWindow(every: 1mo, fn: last, createEmpty: false)
+  // calculate the difference between two onth
   |> difference()
+  // for each month with a refill, correct the month by subtracting the refilled value
+  // is only once becessary as afterwards the difference will work again. 
   |> map(fn: (r) => ({ r with newValue : if dict.get(dict: nachgetankt, key: r._time, default: -1) != -1  then r._value - float(v : dict.get(dict: nachgetankt, key: r._time, default: -1)) else r._value }))
+  // eliminate all unneeded columns
   |> drop(columns: ["_field","_measurement","domain","entity_id","_value"])    
   |> yield(name: "Verbrauch")
 ```
