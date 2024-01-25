@@ -1,3 +1,6 @@
-Using InfluxDB 2.x with Flux  
-Visualizing the data by Grafana
+# General 
 
+* Using InfluxDB 2.x with Flux  
+* Visualizing the data by Grafana
+
+# 
