@@ -7,8 +7,26 @@ Visualizing the data by Grafana
 ## Prepare data
 
 * Homeassistant put movment as value "1" in the database and "0" if there is no movement anymore:
-> <img width="832" alt="image" src="https://github.com/peterwup/influx_grafana/assets/19516460/0e05b8d4-f79c-4f26-b78c-f49d5e62594d">
+> > <img width="832" alt="image" src="https://github.com/peterwup/influx_grafana/assets/19516460/0e05b8d4-f79c-4f26-b78c-f49d5e62594d">
+* With the following script, the data from the home assistant db wekly is downsampled for all sensors by calculating the amount of movements per hour:
 
+```
+// domain_binarysensor_motion_downsample 0 2 * * FRI
+from(bucket: "home_assistant")
+  //|> range(start: 2023-01-01T00:00:00Z, stop: now())
+  |> range(start: -duration(v: "9d"))
+  |> filter(fn: (r) => r["domain"] == "binary_sensor")
+  |> filter(fn: (r) => r["_field"] == "value")
+  |> filter(fn: (r) => r["entity_id"] =~ /.*_motionsensor_occupancy/ or  r["entity_id"] =~ /.*_motion_motion/)
+  |> aggregateWindow(every: 1h, fn: sum, createEmpty: false)
+  |> to(bucket: "home_assistant_downsampled", org: "home_assistant_org")
+```
+
+## Preparing data in Grafana for visualization
+
+* Naming of the motion sensors is in my case always "2-3 letters for the room" + "_motionsensor_occupancy" or "_motion_motion" dependig on the integration
+* In Grafana a variable is created for the dashboard which is used to select all motion sensors
+> > <img width="546" alt="image" src="https://github.com/peterwup/influx_grafana/assets/19516460/86e98777-a21f-4bfc-99bf-23bcbcd8d1fc">
 
 
 ```
