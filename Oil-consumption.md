@@ -33,9 +33,15 @@ data
 * If the real amount of used fuel could be measured, it would be easy to get a long therm statistic
 * Problem is a refill of the oil tank. In the month of refill, the difference between 
 * example:
-> * January 1000l
-> * Februaray 900l 
-delta = 100l
+> * January = 1000l            
+> * Februaray = 900l          
+> delta = 100l
+> With 100l refill in February:
+> * January =  1000l
+> * February = 1900l
+> delta = -900l 
+* If the refill is substracted in February it will fit again
+
 
 ```
 import "date"
