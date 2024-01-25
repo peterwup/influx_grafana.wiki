@@ -1,3 +1,8 @@
+Using InfluxDB 2.x with Flux
+Visualizing the data by Grafana
+
+# Visualising of data from motion sensors
+
 
 ```
 
@@ -14,11 +19,15 @@ from(bucket: "home_assistant_downsampled")
   |> filter(fn: (r) => r["entity_id"] == "${MotionSensorSource}_motionsensor_occupancy" or r["entity_id"] == "${MotionSensorSource}_motion_motion")
   // calculate the amount of motion detection per day in the first step 
   |> aggregateWindow(every: 1d, fn: sum, createEmpty: false)
-  // add a column named "_weekday" where the 
+  // add a column named "_weekday" where the weekday for the current time stamp is calculated (0 = sunday .. 6)
   |> map(fn: (r) => ({ r with "_weekday": date.weekDay(t: r._time) }))
+  // grouping the data by weekday 
   |> group(columns: ["_weekday"])`
+  // sum up the amount of motions per weekday
   |> sum()  
+  // put everything back to a common list which consists on the column "_weekday" and "_value"
   |> group()
   |> yield(name: "last")
+
 ```
 
