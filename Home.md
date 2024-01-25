@@ -4,6 +4,25 @@ Visualizing the data by Grafana
 # Visualising of data from motion sensors
 
 
+## Prepare data
+
+* Homeassistant put movment as value "1" in the database and "0" if there is no movement anymore
+<img width="832" alt="image" src="https://github.com/peterwup/influx_grafana/assets/19516460/0e05b8d4-f79c-4f26-b78c-f49d5e62594d">
+
+
+```
+// domain_binarysensor_motion_downsample 0 2 * * FRI
+from(bucket: "home_assistant")
+  //|> range(start: 2023-01-01T00:00:00Z, stop: now())
+  |> range(start: -duration(v: "9d"))
+  |> filter(fn: (r) => r["domain"] == "binary_sensor")
+  |> filter(fn: (r) => r["_field"] == "value")
+  |> filter(fn: (r) => r["entity_id"] =~ /.*_motionsensor_occupancy/ or  r["entity_id"] =~ /.*_motion_motion/)
+  |> aggregateWindow(every: 1h, fn: sum, createEmpty: false)
+  |> to(bucket: "home_assistant_downsampled", org: "home_assistant_org")
+```
+
+
 ```
 
 import "date"
