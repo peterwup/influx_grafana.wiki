@@ -1,3 +1,3 @@
-Using InfluxDB 2.x with Flux 
+Using InfluxDB 2.x with Flux  
 Visualizing the data by Grafana
 
