@@ -6,8 +6,9 @@ Visualizing the data by Grafana
 
 ## Prepare data
 
-* Homeassistant put movment as value "1" in the database and "0" if there is no movement anymore
-<img width="832" alt="image" src="https://github.com/peterwup/influx_grafana/assets/19516460/0e05b8d4-f79c-4f26-b78c-f49d5e62594d">
+* Homeassistant put movment as value "1" in the database and "0" if there is no movement anymore:
+> <img width="832" alt="image" src="https://github.com/peterwup/influx_grafana/assets/19516460/0e05b8d4-f79c-4f26-b78c-f49d5e62594d">
+
 
 
 ```
