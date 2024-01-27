@@ -1,5 +1,5 @@
 
-
+# Energie
 
 ```
 // domain_sensor_stromsaehler_downsample 0 2 * * FRI
@@ -126,5 +126,13 @@ from(bucket: "home_assistant")
   |> filter(fn: (r) => r["_field"] == "value")
   |> aggregateWindow(every: 1d, fn: mean, createEmpty: false)
   |> to(bucket: "home_assistant_downsampled", org: "home_assistant_org")
+
+```
+
+# Leistung
+
+```
+
+
 
 ```
